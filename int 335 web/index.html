@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignalPulse — Campus Event Discovery &amp; Clash Management | LPU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Top Demo Mode Banner -->
+  <div class="demo-banner" role="status" aria-live="polite">
+    <span class="demo-dot" aria-hidden="true"></span>
+    <span>
+      <strong>Demo Mode (Simulated Campus Event Data)</strong>
+      <span class="demo-sep">·</span>
+      Design Thinking P17: Too Many Posters, Too Little Signal — Lovely Professional University
+    </span>
+  </div>
+
+  <!-- Top Sticky Header & Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="Go to SignalPulse Event Feed">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h3l2.5-6 4 12 3-8 2 2h5.5" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SignalPulse</span>
+          <span class="brand-sub">LPU Campus Discovery</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary views">
+        <button type="button" class="nav-tab is-active" data-view="feed" aria-current="page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Event Feed</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-view="radar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Clash Radar &amp; Calendar</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-view="organizer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="16" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+          </svg>
+          <span>Club Organizer Portal</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-view="saved">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>My Saved &amp; Digest</span>
+          <span class="nav-badge" id="saved-nav-badge" aria-label="Saved events count">2</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- VIEW 1: EVENT FEED (STUDENT DISCOVERY) -->
+    <section id="view-feed" class="view-section is-active" aria-labelledby="feed-heading">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            High-Signal Campus Discovery · LPU
+          </span>
+          <h1 id="feed-heading">Find the right campus events—without WhatsApp poster spam.</h1>
+          <p>
+            Every club event at Lovely Professional University structured in one calm feed, checked live against competing evening slots, your class timetable, and day-scholar bus cutoffs.
+          </p>
+        </div>
+
+        <div class="hero-counters" aria-label="Live event metrics">
+          <div class="metric-tile">
+            <span class="metric-label">Active Events</span>
+            <span class="metric-value" id="counter-active-events">6</span>
+            <span class="metric-hint">Thu Dec 3 – Sun Dec 6</span>
+          </div>
+          <div class="metric-tile metric-tile--mint">
+            <span class="metric-label">Zero-Clash Slots</span>
+            <span class="metric-value" id="counter-zero-clash">2</span>
+            <span class="metric-hint">Verified no overlap</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="controls-panel">
+        <div class="search-row">
+          <label for="feed-search" class="sr-only">Search events by title, club, or campus block</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="feed-search"
+              class="search-input"
+              placeholder="Search by event title, organizing club, or campus block (e.g., Block 34, GDG, Figma)..."
+            />
+            <button type="button" id="clear-search-btn" class="clear-search-btn" hidden aria-label="Clear search">
+              Clear
+            </button>
+          </div>
+          <div class="results-meta" id="feed-results-meta">Showing 6 of 6 events</div>
+        </div>
+
+        <div class="filter-pills" id="feed-filter-pills" role="group" aria-label="Event filters">
+          <button type="button" class="filter-pill is-active" data-filter="all">All Events</button>
+          <button type="button" class="filter-pill" data-filter="Hackathons & Tech">Hackathons &amp; Tech</button>
+          <button type="button" class="filter-pill" data-filter="Cultural & Fests">Cultural &amp; Fests</button>
+          <button type="button" class="filter-pill" data-filter="Workshops">Workshops</button>
+          <button type="button" class="filter-pill" data-filter="Sports & Gaming">Sports &amp; Gaming</button>
+          <button type="button" class="filter-pill" data-filter="no-class-clash">No Clash With My Classes</button>
+          <button type="button" class="filter-pill" data-filter="day-scholar">Day-Scholar Friendly (Ends before 6 PM)</button>
+        </div>
+      </div>
+
+      <!-- 2-Column Event Card Grid -->
+      <div id="event-grid" class="event-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- VIEW 2: CLASH RADAR & CALENDAR -->
+    <section id="view-radar" class="view-section" aria-labelledby="radar-heading" hidden>
+      <div class="section-header-card">
+        <div>
+          <span class="eyebrow-pill">Shared Campus Schedule</span>
+          <h2 id="radar-heading">Clash Radar &amp; Multi-Day Timeline</h2>
+          <p class="section-sub">
+            Compare all scheduled events from Thu, Dec 3 to Sun, Dec 6 side-by-side to spot competing evening slots at a glance.
+          </p>
+        </div>
+        <div class="radar-controls">
+          <div class="segmented-toggle" role="group" aria-label="Clash radar filter">
+            <button type="button" class="seg-btn is-active" data-radar-filter="all">All Clubs</button>
+            <button type="button" class="seg-btn" data-radar-filter="clashes">Clashing Slots Only</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="radar-legend">
+        <span class="legend-item">
+          <span class="legend-swatch legend-swatch--mint"></span>
+          Zero Clash (Clear Slot)
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch legend-swatch--amber"></span>
+          Evening / Slot Clash Alert (Competes in Venue or Audience)
+        </span>
+        <span class="legend-note">Click any scheduled block to inspect details or copy summary.</span>
+      </div>
+
+      <div id="clash-timeline-container" class="timeline-wrapper"></div>
+    </section>
+
+    <!-- VIEW 3: CLUB ORGANIZER PORTAL -->
+    <section id="view-organizer" class="view-section" aria-labelledby="organizer-heading" hidden>
+      <div class="section-header-card">
+        <div>
+          <span class="eyebrow-pill">Post &amp; Check Clash</span>
+          <h2 id="organizer-heading">Club Organizer Portal</h2>
+          <p class="section-sub">
+            Test your proposed slot against the live campus schedule before publishing—prevent overlapping audiences and crowded venues.
+          </p>
+        </div>
+      </div>
+
+      <div class="organizer-grid">
+        <!-- Left Column: Event Submission Form -->
+        <form id="organizer-form" class="panel-card organizer-form" novalidate>
+          <h3 class="panel-title">Publish a Structured Campus Event</h3>
+
+          <div class="form-group">
+            <label for="org-title">Event Title <span class="req">*</span></label>
+            <input
+              type="text"
+              id="org-title"
+              name="title"
+              placeholder="e.g., Campus AI Agents Buildathon"
+              required
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="org-club">Organizing Club <span class="req">*</span></label>
+              <input
+                type="text"
+                id="org-club"
+                name="club"
+                list="lpu-clubs-list"
+                placeholder="e.g., IEEE LPU Chapter"
+                required
+              />
+              <datalist id="lpu-clubs-list">
+                <option value="ACM & GDG Student Chapter"></option>
+                <option value="LPU Design & Product Collective"></option>
+                <option value="E-Cell LPU"></option>
+                <option value="Division of Student Welfare (DSW)"></option>
+                <option value="LPU Robotics & Aero Sports Club"></option>
+                <option value="Spoken Word & Literary Society"></option>
+                <option value="IEEE LPU Student Branch"></option>
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label for="org-category">Category / Target Audience <span class="req">*</span></label>
+              <select id="org-category" name="category">
+                <option value="Hackathons & Tech">Hackathons &amp; Tech</option>
+                <option value="Cultural & Fests">Cultural &amp; Fests</option>
+                <option value="Workshops">Workshops</option>
+                <option value="Sports & Gaming">Sports &amp; Gaming</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="org-day">Day <span class="req">*</span></label>
+              <select id="org-day" name="day">
+                <option value="Thu, Dec 3">Thu, Dec 3</option>
+                <option value="Fri, Dec 4">Fri, Dec 4</option>
+                <option value="Sat, Dec 5" selected>Sat, Dec 5</option>
+                <option value="Sun, Dec 6">Sun, Dec 6</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="org-time-window">Time Window <span class="req">*</span></label>
+              <select id="org-time-window" name="timeWindow">
+                <option value="14:00-16:30">2:00 PM – 4:30 PM (Afternoon)</option>
+                <option value="15:00-17:30">3:00 PM – 5:30 PM (Day-Scholar Safe)</option>
+                <option value="17:30-19:30" selected>5:30 PM – 7:30 PM (Early Evening)</option>
+                <option value="18:00-20:00">6:00 PM – 8:00 PM (Prime Evening)</option>
+                <option value="18:30-20:30">6:30 PM – 8:30 PM (Late Evening)</option>
+                <option value="19:00-21:00">7:00 PM – 9:00 PM (Hosteller Prime)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="org-venue">Campus Venue <span class="req">*</span></label>
+            <select id="org-venue" name="venue">
+              <option value="Block 34 – Uni-Center Auditorium">Block 34 – Uni-Center Auditorium</option>
+              <option value="Block 38 – Design Lab 202">Block 38 – Design Lab 202</option>
+              <option value="Block 14 – Seminar Hall A">Block 14 – Seminar Hall A</option>
+              <option value="Shanti Devi Mittal Auditorium">Shanti Devi Mittal Auditorium</option>
+              <option value="Block 13 – Amphitheatre Lawn">Block 13 – Amphitheatre Lawn</option>
+              <option value="Baldev Raj Mittal Unipolis Arena">Baldev Raj Mittal Unipolis Arena</option>
+              <option value="Block 28 – Innovation Room 305">Block 28 – Innovation Room 305</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="org-prereq">Prerequisites &amp; Entry Fee <span class="req">*</span></label>
+              <input
+                type="text"
+                id="org-prereq"
+                name="prerequisites"
+                value="Open to all students · Free Entry"
+                placeholder="e.g., Laptop required · ₹50 Entry"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="org-seats">Total Seats</label>
+              <input
+                type="number"
+                id="org-seats"
+                name="seats"
+                min="10"
+                max="1000"
+                value="80"
+              />
+            </div>
+          </div>
+
+          <p class="form-error" id="organizer-form-error" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2L11 13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+              Publish Event to SignalPulse
+            </button>
+          </div>
+        </form>
+
+        <!-- Right Column: Live Clash Radar Panel -->
+        <aside class="panel-card live-clash-panel" aria-live="polite">
+          <div class="live-panel-header">
+            <span class="pulse-indicator" aria-hidden="true"></span>
+            <h3 class="panel-title">Live Clash Radar</h3>
+          </div>
+          <p class="panel-desc">
+            Updates automatically as you adjust Day, Time Window, Category, or Venue.
+          </p>
+
+          <div id="live-clash-result" class="clash-result-box"></div>
+
+          <div class="live-slot-summary" id="live-slot-summary"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MY SAVED & DIGEST (STUDENT PLANNER) -->
+    <section id="view-saved" class="view-section" aria-labelledby="saved-heading" hidden>
+      <div class="section-header-card">
+        <div>
+          <span class="eyebrow-pill">Student Planner</span>
+          <h2 id="saved-heading">My Saved Events &amp; Weekly Digest</h2>
+          <p class="section-sub">
+            Review your bookmarked events, check them against your hostel or day-scholar bus cutoff, and preview your Sunday digest.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Commute Cutoff Selector -->
+      <div class="panel-card cutoff-panel">
+        <div class="cutoff-header">
+          <div>
+            <h3 class="panel-title">Commute Cutoff Selector</h3>
+            <p class="panel-desc">
+              Automatically flags saved events that end after your LPU bus or gate curfew.
+            </p>
+          </div>
+          <div class="cutoff-summary-pill" id="cutoff-summary-pill"></div>
+        </div>
+
+        <div class="cutoff-options" id="cutoff-options" role="radiogroup" aria-label="Commute cutoff time">
+          <button type="button" class="cutoff-btn is-active" data-cutoff="18:00" role="radio" aria-checked="true">
+            <span class="cutoff-time">6:00 PM Cutoff</span>
+            <span class="cutoff-role">Day Scholars (Last Campus Bus)</span>
+          </button>
+          <button type="button" class="cutoff-btn" data-cutoff="19:30" role="radio" aria-checked="false">
+            <span class="cutoff-time">7:30 PM Cutoff</span>
+            <span class="cutoff-role">Late Shuttle / Phagwara Local</span>
+          </button>
+          <button type="button" class="cutoff-btn" data-cutoff="none" role="radio" aria-checked="false">
+            <span class="cutoff-time">No Cutoff</span>
+            <span class="cutoff-role">Hostellers (On-Campus)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="saved-layout">
+        <!-- Bookmarked Events List -->
+        <div class="saved-list-col">
+          <div class="col-heading-row">
+            <h3>Bookmarked Events (<span id="saved-list-count">0</span>)</h3>
+          </div>
+          <div id="saved-events-list" class="saved-events-list"></div>
+        </div>
+
+        <!-- Sunday Personalized Weekly Digest Preview -->
+        <aside class="digest-col">
+          <div class="panel-card digest-card">
+            <div class="digest-top">
+              <div>
+                <span class="eyebrow-pill">Automated Digest Preview</span>
+                <h3 class="panel-title">Sunday Personalized Weekly Digest</h3>
+              </div>
+              <span class="digest-day-tag">Every Sun · 8:00 AM</span>
+            </div>
+
+            <div class="digest-email-frame" id="digest-preview-body"></div>
+
+            <div class="digest-actions">
+              <button type="button" id="send-digest-btn" class="btn btn-primary btn-full">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                Simulate Sending Sunday Digest
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Event Details Modal -->
+  <div id="event-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="modal-badges" class="card-badges"></div>
+        <button type="button" id="modal-close-btn" class="icon-close-btn" aria-label="Close event details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-club" class="modal-club"></p>
+
+      <div id="modal-clash-banner" class="modal-clash-banner" hidden></div>
+
+      <p id="modal-description" class="modal-description"></p>
+
+      <div id="modal-meta-grid" class="modal-meta-grid"></div>
+
+      <div class="modal-footer">
+        <button type="button" id="modal-save-btn" class="btn btn-outline"></button>
+        <button type="button" id="modal-copy-btn" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          Copy Clean Summary
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Toast Notification Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
